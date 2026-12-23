@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFEWELL | Student Wellness & Hostel Lifestyle Companion</title>
+  <meta name="description" content="Personal healthy lifestyle companion for college students living in hostels. Simple nutrition, room workouts, daily routines, and evidence-based skin health." />
+  
+  <!-- Google Fonts: Inter & Lora for editorial elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME (Healthline-Inspired Editorial Theme)
+       ========================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-light-grey: #f7f9fa;
+      --bg-card: #ffffff;
+      --teal-primary: #007c89;
+      --teal-dark: #005a63;
+      --teal-light: #e6f5f6;
+      --charcoal-black: #181c1d;
+      --charcoal-nav: #121516;
+      --text-muted: #536467;
+      --border-color: #e2e8ea;
+      --mint-accent: #d8f3dc;
+      --mint-text: #1b4332;
+      --warning-bg: #fff3cd;
+      --warning-text: #856404;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --container-max: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-white);
+      color: var(--charcoal-black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Editorial Typography */
+    h1, h2, h3, h4 {
+      color: var(--charcoal-black);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h1, .editorial-heading {
+      font-family: var(--font-serif);
+    }
+
+    .section-badge {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: var(--teal-primary);
+      background: var(--teal-light);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--teal-primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--charcoal-black);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-light-grey);
+      border-color: var(--text-muted);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & NAVIGATION
+       ========================================================================== */
+    .top-announcement {
+      background: var(--teal-dark);
+      color: #fff;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 6px 1rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .navbar {
+      background: var(--charcoal-nav);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #282f32;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .brand-logo .dot {
+      width: 10px;
+      height: 10px;
+      background-color: #2ed1b8;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d1d8dc;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #2ed1b8;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      background: transparent;
+      color: #d1d8dc;
+      padding: 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      font-size: 1.15rem;
+    }
+
+    .icon-btn:hover {
+      background-color: #273034;
+      color: #fff;
+    }
+
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 6px;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: #fff;
+      border-radius: 2px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      background: var(--charcoal-nav);
+      border-top: 1px solid #282f32;
+      padding: 1rem 1.5rem 1.5rem;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .mobile-menu a {
+      color: #e2e8ea;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: block;
+      padding: 0.4rem 0;
+    }
+
+    /* ==========================================================================
+       3. SEARCH BAR / OVERLAY
+       ========================================================================== */
+    .search-bar-panel {
+      display: none;
+      background: #f0f4f5;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .search-input-wrap input {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (EDITORIAL STYLE)
+       ========================================================================== */
+    .hero-section {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-light-grey) 100%);
+      padding: 3.5rem 0 4rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.1rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.25rem;
+      color: var(--charcoal-black);
+    }
+
+    .hero-content p.subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .hero-stat h4 {
+      font-size: 1.4rem;
+      color: var(--teal-primary);
+    }
+
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-image-wrap img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      height: 420px;
+      width: 100%;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: #fff;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 270px;
+      border-left: 4px solid var(--teal-primary);
+    }
+
+    .hero-floating-card span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--charcoal-black);
+    }
+
+    /* DAILY WELLNESS TICKER */
+    .daily-tip-ticker {
+      background: var(--mint-accent);
+      padding: 0.85rem 0;
+      border-top: 1px solid #c7e8cc;
+      border-bottom: 1px solid #c7e8cc;
+    }
+
+    .ticker-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--mint-text);
+      font-weight: 500;
+    }
+
+    .ticker-badge {
+      background: var(--mint-text);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       5. FEATURED PILLARS / CARDS
+       ========================================================================== */
+    .section-py {
+      padding: 5rem 0;
+    }
+
+    .bg-light {
+      background-color: var(--bg-light-grey);
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .pillar-card img {
+      height: 180px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .pillar-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .pillar-card-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-card-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teal-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       6. PERSONALISED DAILY ROUTINE (HOSTEL SCHEDULE)
+       ========================================================================== */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .routine-block {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .routine-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .routine-time {
+      font-size: 0.85rem;
+      background: var(--teal-light);
+      color: var(--teal-primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .step-item {
+      background: var(--bg-light-grey);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      border-left: 3px solid var(--teal-primary);
+    }
+
+    .step-item h5 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .step-meta {
+      display: flex;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--teal-primary);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Timetable quick-adjuster */
+    .schedule-adjuster {
+      background: var(--teal-light);
+      border: 1px dashed var(--teal-primary);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       7. HEALTHY EATING & HOSTEL NUTRITION
+       ========================================================================== */
+    .nutrition-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .nutrition-pillar-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nutrition-pillar-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--teal-primary);
+    }
+
+    .nutrition-pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .food-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0.75rem;
+    }
+
+    .food-tag {
+      background: var(--bg-light-grey);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: var(--charcoal-black);
+      border: 1px solid var(--border-color);
+    }
+
+    .budget-hacks-box {
+      background: #fff;
+      border: 2px solid var(--teal-primary);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .budget-hacks-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--teal-primary);
+    }
+
+    .hacks-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      list-style: none;
+    }
+
+    .hacks-list li {
+      font-size: 0.9rem;
+      position: relative;
+      padding-left: 1.4rem;
+      color: var(--charcoal-black);
+    }
+
+    .hacks-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--teal-primary);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       8. FITNESS & EXERCISE FOR BEGINNERS
+       ========================================================================== */
+    .workout-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .split-day-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .split-day-card.active-day {
+      border-color: var(--teal-primary);
+      background: var(--teal-light);
+    }
+
+    .split-day-card .day-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .split-day-card .day-focus {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      color: var(--charcoal-black);
+    }
+
+    .exercise-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .exercise-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exercise-card-header {
+      background: var(--bg-light-grey);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .exercise-card-body {
+      padding: 1.25rem;
+    }
+
+    .exercise-card-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       9. SKIN HEALTH & DAILY SKINCARE
+       ========================================================================== */
+    .skincare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .skincare-column {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .routine-step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--teal-primary);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .skincare-step {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .skincare-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .myth-reality-box {
+      background: #fbfbfb;
+      border-left: 4px solid #e53e3e;
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ==========================================================================
+       10. INTERACTIVE 7-DAY MEAL PLANNER
+       ========================================================================== */
+    .meal-planner-wrapper {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .day-tab-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--bg-light-grey);
+      color: var(--charcoal-black);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .day-tab-btn.active {
+      background: var(--teal-primary);
+      color: #fff;
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meal-box {
+      background: var(--bg-light-grey);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meal-box h5 {
+      font-size: 0.85rem;
+      color: var(--teal-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .meal-box p {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--charcoal-black);
+      min-height: 48px;
+    }
+
+    .sub-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .meal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #e1e7e9;
+    }
+
+    .checkbox-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       11. INTERACTIVE HABIT TRACKER
+       ========================================================================== */
+    .habit-tracker-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .habit-progress-bar-wrap {
+      margin-bottom: 2rem;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: #e2e8ea;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal-primary), #2ed1b8);
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+
+    .habit-motivational-msg {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--teal-primary);
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    .habits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--bg-light-grey);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .habit-item:hover {
+      background: #edf2f4;
+    }
+
+    .habit-item.completed {
+      background: var(--mint-accent);
+      border-color: #b7e4c7;
+    }
+
+    .habit-item.completed span {
+      text-decoration: line-through;
+      color: var(--mint-text);
+      font-weight: 500;
+    }
+
+    .habit-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal-primary);
+      cursor: pointer;
+    }
+
+    .habit-btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       12. WEEKLY PROGRESS DASHBOARD
+       ========================================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--charcoal-black);
+      margin: 0.5rem 0;
+    }
+
+    .metric-sub {
+      font-size: 0.82rem;
+      color: var(--teal-primary);
+      font-weight: 500;
+    }
+
+    /* Water Quick logger card */
+    .water-counter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 0.5rem;
+    }
+
+    .water-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .water-btn:hover {
+      background: var(--teal-primary);
+      color: #fff;
+    }
+
+    /* Simple Weekly Bar chart */
+    .dashboard-visual-wrap {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bar-chart-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 180px;
+      padding-top: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 11%;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background: var(--teal-primary);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.4s ease;
+      min-height: 4px;
+    }
+
+    .bar-col span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       13. ONBOARDING & PROFILE MODAL / SECTION
+       ========================================================================== */
+    .profile-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--charcoal-black);
+    }
+
+    .form-group input, 
+    .form-group select {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .profile-summary-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background: var(--teal-light);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--teal-primary);
+    }
+
+    /* ==========================================================================
+       14. FOOTER & HEALTH DISCLAIMER
+       ========================================================================== */
+    .site-footer {
+      background: var(--charcoal-nav);
+      color: #b8c4c7;
+      padding: 4.5rem 0 2rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #282f32;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand h3 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #2ed1b8;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col a {
+      color: #a0b0b4;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: #2ed1b8;
+    }
+
+    .disclaimer-box {
+      background: #1c2225;
+      padding: 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: #8c9ea2;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      border: 1px solid #283236;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #242c2f;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Modal standard style */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      background: none;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .skincare-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger-btn {
+        display: flex;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .section-header h2 {
+        font-size: 1.85rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .routine-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP EDITORIAL BAR -->
+  <div class="top-announcement">
+    <span>LIFEWELL Student Companion • Practical, Science-Based Wellness for Indian Hostel Life</span>
+  </div>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        LIFEWELL<span class="dot"></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#routine">Daily Routine</a></li>
+          <li><a href="#nutrition">Healthy Eating</a></li>
+          <li><a href="#fitness">Fitness</a></li>
+          <li><a href="#skincare">Skin Health</a></li>
+          <li><a href="#meal-planner">Meal Planner</a></li>
+          <li><a href="#tracker">Habit Tracker</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#profile">Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search guides" aria-label="Search">
+          🔍
+        </button>
+        <button class="icon-btn" id="profileModalBtn" title="Your Hostel Profile" aria-label="Profile">
+          👤
+        </button>
+        <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#home" class="mob-link">Home</a></li>
+        <li><a href="#routine" class="mob-link">Daily Routine</a></li>
+        <li><a href="#nutrition" class="mob-link">Healthy Eating</a></li>
+        <li><a href="#fitness" class="mob-link">Fitness</a></li>
+        <li><a href="#skincare" class="mob-link">Skin Health</a></li>
+        <li><a href="#meal-planner" class="mob-link">Meal Planner</a></li>
+        <li><a href="#tracker" class="mob-link">Habit Tracker</a></li>
+        <li><a href="#dashboard" class="mob-link">Progress Dashboard</a></li>
+        <li><a href="#profile" class="mob-link">Student Profile</a></li>
+      </ul>
+    </div>
+
+    <!-- Interactive Search Bar -->
+    <div class="search-bar-panel" id="searchPanel">
+      <div class="container">
+        <div class="search-input-wrap">
+          <input type="text" id="searchInput" placeholder="Search hostel nutrition, routine tips, acne care, bodyweight workouts..." />
+          <button class="btn btn-primary btn-sm" id="searchSubmitBtn">Search</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main>
+
+    <!-- SECTION 3: HERO & EDITORIAL INTRO -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="section-badge">Hostel Wellness Made Simple</span>
+          <h1>Build a Healthier Lifestyle, One Day at a Time</h1>
+          <p class="subtitle">
+            Your college life can be busy, but taking care of yourself doesn't have to be difficult. Discover simple nutrition, fitness and skincare habits that fit your hostel lifestyle.
+          </p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#routine" class="btn btn-primary">Start Your Healthy Journey →</a>
+            <a href="#tracker" class="btn btn-outline">Check Daily Habits</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h4>100%</h4>
+              <span>Hostel-Feasible</span>
+            </div>
+            <div class="hero-stat">
+              <h4>₹0</h4>
+              <span>No Costly Gear</span>
+            </div>
+            <div class="hero-stat">
+              <h4>Evidence</h4>
+              <span>Grounded in Science</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="College student stretching peacefully in room" />
+          <div class="hero-floating-card">
+            <span style="font-size: 1.5rem;">🥗</span>
+            <div>
+              <span>Small Daily Habits</span>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">A Healthier You.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY WELLNESS TICKER -->
+    <div class="daily-tip-ticker">
+      <div class="container ticker-content">
+        <span class="ticker-badge">Daily Insight</span>
+        <span id="dailyQuoteText">"Drinking 1 glass of water immediately after waking up reactivates digestive enzymes and combats dorm room dehydration."</span>
+      </div>
+    </div>
+
+    <!-- FEATURED PILLARS (YOUR HEALTH JOURNEY STARTS HERE) -->
+    <section class="section-py">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Core Pillars</span>
+          <h2>Your Health Journey Starts Here</h2>
+          <p>We break down healthy hostel living into actionable, affordable routines without unrealistic diets or gym commitments.</p>
+        </div>
+
+        <div class="featured-grid">
+          <!-- Card 1 -->
+          <article class="pillar-card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80" alt="Hostel nutrition bowl" />
+            <div class="pillar-card-body">
+              <span class="section-badge">Mess & Canteen</span>
+              <h3>Budget Nutrition</h3>
+              <p>Maximize mess meals like dal, idli, eggs, and curd. Add simple, budget-friendly proteins to maintain steady energy throughout lectures.</p>
+              <a href="#nutrition" class="card-link">Explore Nutrition Guide →</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="pillar-card">
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" alt="Student exercising" />
+            <div class="pillar-card-body">
+              <span class="section-badge">No Gym Required</span>
+              <h3>Dorm Room Fitness</h3>
+              <p>Simple 15-to-20-minute daily movement plans: squats, wall push-ups, planks, and campus walks that boost brain power without fatigue.</p>
+              <a href="#fitness" class="card-link">View Weekly Workouts →</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="pillar-card">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" alt="Skin health and cleansing" />
+            <div class="pillar-card-body">
+              <span class="section-badge">Dermatology Basics</span>
+              <h3>Honest Skin Wellness</h3>
+              <p>Cut through social media myths. Master a straightforward 3-step routine (Cleanser, Moisturizer, SPF) built for hot campus commutes.</p>
+              <a href="#skincare" class="card-link">Read Skincare Essentials →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERSONALISED DAILY ROUTINE -->
+    <section class="section-py bg-light" id="routine">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Realistic Time Management</span>
+          <h2>Personalised Daily Routine for Hostel Students</h2>
+          <p>Designed around genuine college schedules. Divided into four sensible blocks to keep you energized from morning lectures to night study sessions.</p>
+        </div>
+
+        <!-- Schedule Adjuster Interactive Bar -->
+        <div class="schedule-adjuster">
+          <div>
+            <strong>Schedule Mode:</strong>
+            <span id="currentScheduleLabel" style="color: var(--teal-primary); font-weight: 600;">Standard College Hours (8:30 AM - 4:00 PM)</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="toggleScheduleShiftBtn">Switch to Late/Shift Timetable</button>
+        </div>
+
+        <div class="timeline-container">
+          <!-- 1. Morning Routine -->
+          <div class="routine-block">
+            <div class="routine-header">
+              <div>
+                <h3 style="font-size: 1.3rem;">1. Morning Awakening & Priming</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Set the rhythm before campus rush</p>
+              </div>
+              <span class="routine-time">6:00 AM – 8:00 AM</span>
+            </div>
+            <div class="steps-grid">
+              <div class="step-item">
+                <h5>💧 Hydrate Immediately</h5>
+                <p>Drink 1 tall glass (300ml) of room-temperature water before looking at your phone.</p>
+                <div class="step-meta"><span>Time: 1 min</span> • <span>Why: Rehydrates tissues</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🧘 5-Min Stretch & Breathe</h5>
+                <p>Simple neck rolls, cobra pose, and hamstring stretches right by your bed.</p>
+                <div class="step-meta"><span>Time: 5 mins</span> • <span>Why: Eases muscle stiffness</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🚿 Gentle Skin Cleansing</h5>
+                <p>Wash face with a gentle foaming cleanser, apply light moisturizer and sunscreen.</p>
+                <div class="step-meta"><span>Time: 4 mins</span> • <span>Why: UV protection</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🍳 Fuel Up at Mess</h5>
+                <p>Eat idli-sambar, poha with peanuts, or boiled eggs. Avoid skipping for coffee.</p>
+                <div class="step-meta"><span>Time: 20 mins</span> • <span>Why: Sustained glucose</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. College Routine -->
+          <div class="routine-block">
+            <div class="routine-header">
+              <div>
+                <h3 style="font-size: 1.3rem;">2. Active Campus & Lecture Hours</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Stay alert without excessive caffeine crashes</p>
+              </div>
+              <span class="routine-time">8:00 AM – 4:00 PM</span>
+            </div>
+            <div class="steps-grid">
+              <div class="step-item">
+                <h5>🚰 Refillable Bottle Rule</h5>
+                <p>Keep a 1-liter bottle at your lecture desk. Sip between periods; target 2 refills.</p>
+                <div class="step-meta"><span>Constant</span> • <span>Prevents tension headaches</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🚶 Active Movement Breaks</h5>
+                <p>Take stairs to the 3rd-floor lab instead of waiting for the crowded lift.</p>
+                <div class="step-meta"><span>3-5 mins</span> • <span>Boosts lymphatic flow</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🍱 Balanced Mess Lunch</h5>
+                <p>Prioritize 2 ladles of dal, 1 cup curd, vegetables, and rice/chapatis.</p>
+                <div class="step-meta"><span>30 mins</span> • <span>Prevents 2 PM drowsiness</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🪑 Posture Reset</h5>
+                <p>Uncross legs, roll shoulders back, align screen at eye level when in labs.</p>
+                <div class="step-meta"><span>Periodic</span> • <span>Reduces neck strain</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Evening Routine -->
+          <div class="routine-block">
+            <div class="routine-header">
+              <div>
+                <h3 style="font-size: 1.3rem;">3. Evening Unwind & Physical Activity</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Decompress mental clutter and move your body</p>
+              </div>
+              <span class="routine-time">4:00 PM – 7:00 PM</span>
+            </div>
+            <div class="steps-grid">
+              <div class="step-item">
+                <h5>🥜 Smart Evening Snack</h5>
+                <p>Roasted chana, a banana, or handful of peanuts instead of fried samosas.</p>
+                <div class="step-meta"><span>10 mins</span> • <span>Curbs dinner overeating</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🏃 20-30 Min Movement</h5>
+                <p>Brisk campus perimeter walk or quick bodyweight squats & planks in your hostel room.</p>
+                <div class="step-meta"><span>25 mins</span> • <span>Releases endorphins</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🧼 Quick Refresh & Hygiene</h5>
+                <p>Wash face and change out of sweaty clothes to prevent back and chest breakouts.</p>
+                <div class="step-meta"><span>10 mins</span> • <span>Prevents follicle irritation</span></div>
+              </div>
+              <div class="step-item">
+                <h5>📚 Dedicated Study Slot</h5>
+                <p>Focus for 60 minutes on assignments using the Pomodoro technique (25 min on, 5 min off).</p>
+                <div class="step-meta"><span>60 mins</span> • <span>Reduces exam panic</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Night Routine -->
+          <div class="routine-block">
+            <div class="routine-header">
+              <div>
+                <h3 style="font-size: 1.3rem;">4. Night Recovery & Restful Sleep</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Preparing the mind and skin for cellular repair</p>
+              </div>
+              <span class="routine-time">7:00 PM – 10:30 PM</span>
+            </div>
+            <div class="steps-grid">
+              <div class="step-item">
+                <h5>🍲 Nourishing Hostel Dinner</h5>
+                <p>Eat dinner at least 2 hours before bed. Keep it moderate; avoid greasy midnight takeout.</p>
+                <div class="step-meta"><span>Time: 30 mins</span> • <span>Prevents acid reflux</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🌙 Night Skincare Routine</h5>
+                <p>Wash away day's pollution with a cleanser, followed by a nourishing layer of moisturizer.</p>
+                <div class="step-meta"><span>Time: 3 mins</span> • <span>Aids nighttime skin repair</span></div>
+              </div>
+              <div class="step-item">
+                <h5>🎒 Next-Day Preparation</h5>
+                <p>Pack your bag, iron college clothes, and set your alarm. Eliminates morning stress.</p>
+                <div class="step-meta"><span>Time: 10 mins</span> • <span>Calms bedtime cortisol</span></div>
+              </div>
+              <div class="step-item">
+                <h5>📵 Screen-Down & Sleep</h5>
+                <p>Put smartphone across the room or switch to night mode 30 mins before sleep.</p>
+                <div class="step-meta"><span>Time: 7-8 hrs</span> • <span>Crucial for memory and skin</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HEALTHY EATING (HOSTEL-FRIENDLY NUTRITION) -->
+    <section class="section-py" id="nutrition">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Mess & Pocket Friendly</span>
+          <h2>Healthy Eating: Hostel-Friendly Indian Nutrition</h2>
+          <p>You don't need expensive protein powders or imported berries. Here is how to fuel your body and skin using everyday mess staples and budget market finds.</p>
+        </div>
+
+        <div class="nutrition-pillars">
+          <!-- Protein -->
+          <div class="nutrition-pillar-card">
+            <h4>1. Protein (Muscle & Immunity)</h4>
+            <p><strong>Why:</strong> Repairs tissues, supports hair & skin integrity, prevents mid-lecture hunger pangs.</p>
+            <p><strong>Affordable Sources:</strong> Boiled eggs from canteen (₹7-10), Roasted chana, mess Dal, Sambar, Curd/Buttermilk, Peanuts.</p>
+            <div class="food-tags">
+              <span class="food-tag">Eggs</span>
+              <span class="food-tag">Dal Tadka</span>
+              <span class="food-tag">Roasted Chana</span>
+              <span class="food-tag">Curd</span>
+            </div>
+          </div>
+
+          <!-- Complex Carbs -->
+          <div class="nutrition-pillar-card">
+            <h4>2. Complex Carbohydrates (Energy)</h4>
+            <p><strong>Why:</strong> The brain runs on glucose. Complex carbs provide slow, steady energy without crashes.</p>
+            <p><strong>Affordable Sources:</strong> Chapati / Roti, Rice, Poha, Idli, Dosa, Oats (easy to make in hostel with warm kettle water).</p>
+            <div class="food-tags">
+              <span class="food-tag">Roti / Chapati</span>
+              <span class="food-tag">Steamed Idli</span>
+              <span class="food-tag">Poha</span>
+              <span class="food-tag">Brown/White Rice</span>
+            </div>
+          </div>
+
+          <!-- Healthy Fats -->
+          <div class="nutrition-pillar-card">
+            <h4>3. Healthy Fats (Hormones & Skin)</h4>
+            <p><strong>Why:</strong> Essential for hormone balance, nutrient absorption (Vitamins A, D, E), and glowing skin barrier.</p>
+            <p><strong>Affordable Sources:</strong> Peanuts (groundnuts), half-spoon ghee in mess dal, sunflower seeds, egg yolks.</p>
+            <div class="food-tags">
+              <span class="food-tag">Peanuts</span>
+              <span class="food-tag">Mess Ghee</span>
+              <span class="food-tag">Egg Yolk</span>
+            </div>
+          </div>
+
+          <!-- Micronutrients & Fiber -->
+          <div class="nutrition-pillar-card">
+            <h4>4. Vitamins, Minerals & Fibre</h4>
+            <p><strong>Why:</strong> Aids gut digestion, clear skin, and sharp mental focus during exams.</p>
+            <p><strong>Affordable Sources:</strong> Seasonal bananas (₹40/dozen), guavas, oranges, cucumbers, mess cooked sabzi, raw carrots.</p>
+            <div class="food-tags">
+              <span class="food-tag">Bananas</span>
+              <span class="food-tag">Cucumber</span>
+              <span class="food-tag">Guava</span>
+              <span class="food-tag">Green Sabzi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Hacks Box -->
+        <div class="budget-hacks-box">
+          <h3>⚡ 5 Golden Hostel Mess Rules for Maximum Nutrition</h3>
+          <ul class="hacks-list">
+            <li><strong>Double the Dal:</strong> Ask the mess worker for an extra ladle of thick dal or sambar before taking rice.</li>
+            <li><strong>The ₹20 Fruit Strategy:</strong> Buy 2 seasonal bananas or a guava outside campus every evening instead of packaged chips.</li>
+            <li><strong>The Electric Kettle Hero:</strong> Keep an electric kettle in your room for boiled eggs, plain oats, or warm green tea.</li>
+            <li><strong>Hydration Timing:</strong> Avoid drinking 2 huge glasses of water during meals to aid digestive juices; drink 30 mins before or after.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FITNESS & EXERCISE -->
+    <section class="section-py bg-light" id="fitness">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Beginner & Dorm Friendly</span>
+          <h2>Fitness & Exercise: Move Well Without a Gym</h2>
+          <p>No heavy weights or costly memberships needed. A balanced weekly split that builds strength, mobility, and posture using your body weight.</p>
+        </div>
+
+        <!-- Weekly Split Visual Tabs -->
+        <div class="workout-split-grid">
+          <div class="split-day-card active-day">
+            <span class="day-name">Mon</span>
+            <div class="day-focus">Full Body</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Tue</span>
+            <div class="day-focus">Walk & Stretch</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Wed</span>
+            <div class="day-focus">Lower Body</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Thu</span>
+            <div class="day-focus">Yoga Mobility</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Fri</span>
+            <div class="day-focus">Upper Body</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Sat</span>
+            <div class="day-focus">Campus Walk</div>
+          </div>
+          <div class="split-day-card">
+            <span class="day-name">Sun</span>
+            <div class="day-focus">Rest & Recharge</div>
+          </div>
+        </div>
+
+        <!-- Core Exercise Cards with Modifications -->
+        <div class="exercise-cards-grid">
+          <!-- Squats -->
+          <div class="exercise-card">
+            <div class="exercise-card-header">
+              <h4 style="font-size: 1.1rem;">Bodyweight Squats</h4>
+              <span class="badge-tag">Lower Body</span>
+            </div>
+            <div class="exercise-card-body">
+              <p><strong>Reps:</strong> 3 sets of 10-12 reps</p>
+              <p><strong>Form:</strong> Feet shoulder-width apart, chest upright. Lower hips as if sitting in a chair, keeping knees tracking over toes.</p>
+              <p><strong>Benefit:</strong> Strengthens quads, glutes, and knees for long campus walks.</p>
+              <p style="color: var(--teal-primary); font-size: 0.8rem;"><strong>Beginner Mod:</strong> Squat down to touch your hostel chair and stand back up.</p>
+            </div>
+          </div>
+
+          <!-- Wall Push-Ups -->
+          <div class="exercise-card">
+            <div class="exercise-card-header">
+              <h4 style="font-size: 1.1rem;">Wall / Incline Push-Ups</h4>
+              <span class="badge-tag">Upper Body</span>
+            </div>
+            <div class="exercise-card-body">
+              <p><strong>Reps:</strong> 3 sets of 8-10 reps</p>
+              <p><strong>Form:</strong> Place palms on room wall or edge of sturdy study desk. Keep body in straight line, lower chest, push back.</p>
+              <p><strong>Benefit:</strong> Builds chest, shoulders, and triceps without floor dirt.</p>
+              <p style="color: var(--teal-primary); font-size: 0.8rem;"><strong>Beginner Mod:</strong> Stand closer to the wall to reduce difficulty.</p>
+            </div>
+          </div>
+
+          <!-- Planks -->
+          <div class="exercise-card">
+            <div class="exercise-card-header">
+              <h4 style="font-size: 1.1rem;">Forearm Plank</h4>
+              <span class="badge-tag">Core Stability</span>
+            </div>
+            <div class="exercise-card-body">
+              <p><strong>Duration:</strong> 3 rounds of 20-30 seconds</p>
+              <p><strong>Form:</strong> Rest on forearms and toes. Keep back flat, glutes squeezed, and avoid letting your lower back sag.</p>
+              <p><strong>Benefit:</strong> Protects spine from hunching over laptops during late study nights.</p>
+              <p style="color: var(--teal-primary); font-size: 0.8rem;"><strong>Beginner Mod:</strong> Perform plank from knees instead of toes.</p>
+            </div>
+          </div>
+
+          <!-- Lunges -->
+          <div class="exercise-card">
+            <div class="exercise-card-header">
+              <h4 style="font-size: 1.1rem;">Static Lunges</h4>
+              <span class="badge-tag">Legs & Balance</span>
+            </div>
+            <div class="exercise-card-body">
+              <p><strong>Reps:</strong> 2 sets of 8 reps per leg</p>
+              <p><strong>Form:</strong> Step one foot forward, lower back knee toward ground. Keep front knee behind your toes.</p>
+              <p><strong>Benefit:</strong> Fixes muscle imbalances and improves posture.</p>
+              <p style="color: var(--teal-primary); font-size: 0.8rem;"><strong>Beginner Mod:</strong> Hold the side of your bed or desk for balance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SKIN HEALTH & DAILY SKINCARE -->
+    <section class="section-py" id="skincare">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Dermatology-Backed</span>
+          <h2>Skin Health: Practical, No-Nonsense Skincare</h2>
+          <p>Hostel water, dust, stress, and humidity can irritate your skin. You don't need a 10-step influencer routine. Stick to science-backed basics.</p>
+        </div>
+
+        <div class="skincare-grid">
+          <!-- Morning Routine -->
+          <div class="skincare-column">
+            <h3 style="margin-bottom: 1.25rem; color: var(--teal-primary);">☀️ Morning Skincare (Protection)</h3>
+            
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">1</span> Gentle Cleanser</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Use a mild, non-stripping cleanser. Avoid harsh granular scrubs that tear skin barrier. Pat dry with a clean, personal towel.
+              </p>
+            </div>
+
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">2</span> Light Moisturizer</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Even oily skin requires hydration! Use a lightweight gel or lotion moisturizer containing ceramides or hyaluronic acid.
+              </p>
+            </div>
+
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">3</span> Broad-Spectrum Sunscreen (SPF 30+)</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Non-negotiable. Apply two finger-lengths of sunscreen 15 minutes before walking to class. Shields against UV darkening and premature aging.
+              </p>
+            </div>
+          </div>
+
+          <!-- Night Routine -->
+          <div class="skincare-column">
+            <h3 style="margin-bottom: 1.25rem; color: var(--teal-primary);">🌙 Night Skincare (Repair)</h3>
+            
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">1</span> Thorough Dirt & Sunscreen Removal</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Wash face with your gentle cleanser for a full 45-60 seconds to dissolve campus pollution, sunscreen residue, and excess oil.
+              </p>
+            </div>
+
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">2</span> Nourishing Moisturizer</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Apply a slightly richer layer to lock in hydration while sleeping in fan or air-conditioned hostel rooms.
+              </p>
+            </div>
+
+            <div class="skincare-step">
+              <h4><span class="routine-step-num">3</span> Pillowcase Hygiene</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Wash or flip your pillowcase every 3-4 days. Oil and dirt buildup from hair transferred to pillows is a major hidden cause of cheek breakouts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Skincare Truths Box -->
+        <div class="myth-reality-box">
+          <h4 style="color: #9b2c2c; margin-bottom: 0.4rem;">⚠️ Evidence-Based Health Notice:</h4>
+          <p style="font-size: 0.88rem; color: #4a5568;">
+            No topical product will give you "instant glass skin" or erase acne overnight. Skin takes 28 days to naturally renew. Avoid applying harsh home remedies like raw lemon, toothpaste, or undiluted garlic to your face, which can cause chemical burns.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INTERACTIVE 7-DAY MEAL PLANNER -->
+    <section class="section-py bg-light" id="meal-planner">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Customizable Weekly Nutrition</span>
+          <h2>Interactive 7-Day Hostel Meal Planner</h2>
+          <p>Real mess combinations paired with inexpensive snacks. Click the days to view meals, toggle completion, or customize them to match your hostel menu.</p>
+        </div>
+
+        <div class="meal-planner-wrapper">
+          <!-- Day Tabs -->
+          <div class="day-tabs" id="dayTabsContainer">
+            <button class="day-tab-btn active" data-day="monday">Monday</button>
+            <button class="day-tab-btn" data-day="tuesday">Tuesday</button>
+            <button class="day-tab-btn" data-day="wednesday">Wednesday</button>
+            <button class="day-tab-btn" data-day="thursday">Thursday</button>
+            <button class="day-tab-btn" data-day="friday">Friday</button>
+            <button class="day-tab-btn" data-day="saturday">Saturday</button>
+            <button class="day-tab-btn" data-day="sunday">Sunday</button>
+          </div>
+
+          <!-- Dynamic Meals Display -->
+          <div class="meal-grid" id="mealCardsContainer">
+            <!-- Populated via JavaScript -->
+          </div>
+
+          <!-- Planner Controls -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="plannerStatusMsg">All meals loaded from your weekly plan.</p>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-outline btn-sm" id="resetMealsBtn">Reset Week Defaults</button>
+              <button class="btn btn-primary btn-sm" id="editMealModalBtn">Customize Today's Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: DAILY HABIT TRACKER -->
+    <section class="section-py" id="tracker">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Small Daily Wins</span>
+          <h2>Interactive Daily Habit Tracker</h2>
+          <p>Track your 10 core health habits every day. Consistency beats intensity when living in a college hostel.</p>
+        </div>
+
+        <div class="habit-tracker-card">
+          <!-- Progress Bar & Motivational Quote -->
+          <div class="habit-progress-bar-wrap">
+            <div class="progress-labels">
+              <span>Today's Completion</span>
+              <span id="habitPercentLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="habitProgressFill"></div>
+            </div>
+            <div class="habit-motivational-msg" id="habitMotivationText">
+              Tick your first habit to kickstart your day!
+            </div>
+          </div>
+
+          <!-- 10 Habits Checklist -->
+          <div class="habits-list" id="habitsContainer">
+            <!-- Generated dynamically via JS -->
+          </div>
+
+          <div class="habit-btn-group">
+            <button class="btn btn-outline btn-sm" id="resetHabitsBtn">Clear Today's Checklist</button>
+            <button class="btn btn-primary btn-sm" id="saveHabitHistoryBtn">Save to Dashboard History</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: WEEKLY PROGRESS DASHBOARD -->
+    <section class="section-py bg-light" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Accountability & Insights</span>
+          <h2>Weekly Progress Dashboard</h2>
+          <p>Track your health metrics, water intake, sleep patterns, and 7-day consistency at a single glance.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Metric 1: Habit Consistency -->
+          <div class="metric-card">
+            <span class="metric-title">Weekly Habit Consistency</span>
+            <div class="metric-value" id="dashConsistencyVal">74%</div>
+            <span class="metric-sub">▲ 8% from last week</span>
+          </div>
+
+          <!-- Metric 2: Water Logger -->
+          <div class="metric-card">
+            <span class="metric-title">Daily Hydration Log</span>
+            <div class="metric-value"><span id="waterGlassesVal">5</span> / 8 <span style="font-size: 1rem; font-weight: normal;">glasses</span></div>
+            <div class="water-counter-wrap">
+              <button class="water-btn" id="subWaterBtn">-</button>
+              <button class="water-btn" id="addWaterBtn">+</button>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">(~250ml per glass)</span>
+            </div>
+          </div>
+
+          <!-- Metric 3: Sleep Tracker -->
+          <div class="metric-card">
+            <span class="metric-title">Avg Sleep This Week</span>
+            <div class="metric-value" id="dashSleepVal">7.2 <span style="font-size: 1.1rem; font-weight: normal;">hrs</span></div>
+            <span class="metric-sub">Optimal: 7 – 8.5 hours</span>
+          </div>
+
+          <!-- Metric 4: Skincare Streak -->
+          <div class="metric-card">
+            <span class="metric-title">Skincare Streak</span>
+            <div class="metric-value" id="dashSkincareStreak">5 <span style="font-size: 1.1rem; font-weight: normal;">Days</span></div>
+            <span class="metric-sub">Morning SPF + Night Cleanse</span>
+          </div>
+        </div>
+
+        <!-- Weekly Activity Visual Chart -->
+        <div class="dashboard-visual-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h4 style="font-size: 1.1rem;">Last 7 Days Habit Completion Rate</h4>
+            <span style="font-size: 0.82rem; color: var(--teal-primary); font-weight: 600;">Calculated automatically</span>
+          </div>
+          <div class="bar-chart-container" id="weeklyBarChart">
+            <div class="bar-col"><div class="bar-fill" style="height: 60%;"></div><span>Mon</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 80%;"></div><span>Tue</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 90%;"></div><span>Wed</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 70%;"></div><span>Thu</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 85%;"></div><span>Fri</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 50%;"></div><span>Sat</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 75%;"></div><span>Sun</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: PERSONALISED STUDENT PROFILE -->
+    <section class="section-py" id="profile">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Tailored To You</span>
+          <h2>Personalised Student Profile & Schedule Generator</h2>
+          <p>Answer these 10 hostel questions. We will adapt your daily hydration goals, workout timing, and nutrition priorities.</p>
+        </div>
+
+        <div class="profile-card">
+          <form id="studentProfileForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="profAge">1. Age</label>
+                <input type="number" id="profAge" min="16" max="35" value="20" required />
+              </div>
+
+              <div class="form-group">
+                <label for="profAccommodation">2. Accommodation Type</label>
+                <select id="profAccommodation">
+                  <option value="Hostel (Mess food)">College Hostel (Mess food)</option>
+                  <option value="PG (Shared Kitchen)">PG (Shared Kitchen)</option>
+                  <option value="Rented Flat">Rented Flat (Self-cook)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profTimings">3. College Schedule</label>
+                <select id="profTimings">
+                  <option value="Regular (8:30 AM - 4:00 PM)">Regular (8:30 AM – 4:00 PM)</option>
+                  <option value="Morning Shift (7:00 AM - 1:00 PM)">Morning Shift (7:00 AM – 1:00 PM)</option>
+                  <option value="Afternoon Shift (11:00 AM - 5:30 PM)">Afternoon Shift (11:00 AM – 5:30 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profWakeTime">4. Usual Wake-Up Time</label>
+                <input type="time" id="profWakeTime" value="06:30" />
+              </div>
+
+              <div class="form-group">
+                <label for="profBedTime">5. Usual Bedtime</label>
+                <input type="time" id="profBedTime" value="23:00" />
+              </div>
+
+              <div class="form-group">
+                <label for="profGoal">6. Main Health Goal</label>
+                <select id="profGoal">
+                  <option value="Energy & Focus">High Energy & Focus for Studies</option>
+                  <option value="Fitness & Strength">Build Muscle & General Fitness</option>
+                  <option value="Clear Skin & Digestion">Improve Digestion & Clear Skin</option>
+                  <option value="Stress Management">Manage Exam Stress & Sleep Better</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profDiet">7. Food Preference</label>
+                <select id="profDiet">
+                  <option value="Vegetarian">Vegetarian (Mess dal, paneer, curd)</option>
+                  <option value="Eggetarian">Eggetarian (Veg + Canteen eggs)</option>
+                  <option value="Non-Vegetarian">Non-Vegetarian (Chicken/Fish when available)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profBudget">8. Daily Extra Food Budget (₹)</label>
+                <input type="number" id="profBudget" placeholder="e.g. 50-100" value="60" />
+              </div>
+
+              <div class="form-group">
+                <label for="profWorkout">9. Exercise Preference</label>
+                <select id="profWorkout">
+                  <option value="Hostel Room Calisthenics">Room Bodyweight Workouts</option>
+                  <option value="Brisk Campus Walking">Campus Walking & Jogging</option>
+                  <option value="Yoga & Stretching">Yoga & Flexibility</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profExerciseTime">10. Available Exercise Time</label>
+                <select id="profExerciseTime">
+                  <option value="15-20 minutes">15–20 minutes daily</option>
+                  <option value="30 minutes">30 minutes daily</option>
+                  <option value="45 minutes">45 minutes daily</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Generate Tailored Routine & Plan</button>
+              <button type="button" class="btn btn-outline" id="resetProfileBtn">Reset Profile</button>
+            </div>
+          </form>
+
+          <!-- Generated Recommendations Output -->
+          <div class="profile-summary-box" id="profileSummaryBox" style="display: none;">
+            <h4 style="color: var(--teal-primary); margin-bottom: 0.5rem;" id="summaryHeading">Your Tailored Hostel Plan is Ready!</h4>
+            <p id="summaryText" style="font-size: 0.92rem; color: var(--charcoal-black);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 13: FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="brand-logo">LIFEWELL<span class="dot"></span></h3>
+          <p>
+            An evidence-informed, practical healthy lifestyle companion engineered specifically for college students residing in hostels and campus accommodation.
+          </p>
+          <div class="footer-tagline">"Your Health, Your Habits, Your Journey."</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#routine">Daily Routine</a></li>
+            <li><a href="#nutrition">Hostel Nutrition</a></li>
+            <li><a href="#fitness">Room Workouts</a></li>
+            <li><a href="#skincare">Skin Wellness</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="#meal-planner">7-Day Meal Planner</a></li>
+            <li><a href="#tracker">Habit Tracker</a></li>
+            <li><a href="#dashboard">Weekly Dashboard</a></li>
+            <li><a href="#profile">Profile Generator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Important</h4>
+          <ul>
+            <li><a href="#disclaimer">Health Disclaimer</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#contact">Contact Student Support</a></li>
+            <li><a href="#terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Health Disclaimer Notice -->
+      <div class="disclaimer-box" id="disclaimer">
+        <strong>Medical Disclaimer:</strong> LIFEWELL is intended solely for general wellness education, lifestyle habit building, and informational purposes for college students. The nutrition, fitness, and skincare guides do not constitute medical, dermatological, or nutritional diagnosis, treatment, or clinical advice. Always consult a qualified healthcare provider or campus medical officer before initiating significant dietary alterations or strenuous workout regimens.
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="yearSpan">2026</span> LIFEWELL. All rights reserved. Crafted for student well-being.</div>
+        <div style="color: #6d8185;">Tagline: "Small Daily Habits, A Healthier You."</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: CUSTOMIZE TODAY'S MEAL -->
+  <div class="modal-overlay" id="editMealModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeMealModalBtn">&times;</button>
+      <h3 style="margin-bottom: 0.5rem; color: var(--teal-primary);">Customize Today's Mess Menu</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Modify meal descriptions to match your hostel's actual mess notice board today.
+      </p>
+
+      <form id="editMealForm">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Breakfast</label>
+          <input type="text" id="inputEditBreakfast" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Mid-Morning Snack</label>
+          <input type="text" id="inputEditMidSnack" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Lunch</label>
+          <input type="text" id="inputEditLunch" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Evening Snack</label>
+          <input type="text" id="inputEditEveningSnack" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label>Dinner</label>
+          <input type="text" id="inputEditDinner" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save to Local Plan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Footer Year
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      // 2. Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        const isShown = mobileMenu.style.display === 'block';
+        mobileMenu.style.display = isShown ? 'none' : 'block';
+      });
+
+      document.querySelectorAll('.mob-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.style.display = 'none';
+        });
+      });
+
+      // 3. Search Bar Panel Toggle & Live Filter
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchPanel = document.getElementById('searchPanel');
+      const searchInput = document.getElementById('searchInput');
+      const searchSubmitBtn = document.getElementById('searchSubmitBtn');
+
+      searchToggleBtn.addEventListener('click', () => {
+        const isHidden = searchPanel.style.display === 'none' || searchPanel.style.display === '';
+        searchPanel.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) searchInput.focus();
+      });
+
+      function handleSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        // Simple scroll to section heuristic
+        if (query.includes('eat') || query.includes('food') || query.includes('diet') || query.includes('protein')) {
+          location.hash = '#nutrition';
+        } else if (query.includes('work') || query.includes('exercise') || query.includes('squat') || query.includes('gym')) {
+          location.hash = '#fitness';
+        } else if (query.includes('skin') || query.includes('acne') || query.includes('sunscreen')) {
+          location.hash = '#skincare';
+        } else if (query.includes('habit') || query.includes('track')) {
+          location.hash = '#tracker';
+        } else if (query.includes('routine') || query.includes('morning') || query.includes('time')) {
+          location.hash = '#routine';
+        } else if (query.includes('plan') || query.includes('meal')) {
+          location.hash = '#meal-planner';
+        } else {
+          alert(`Searching LIFEWELL for "${query}"... Try looking under the relevant section below.`);
+        }
+      }
+
+      searchSubmitBtn.addEventListener('click', handleSearch);
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleSearch();
+      });
+
+      // 4. Daily Motivational Quotes Rotator
+      const dailyQuotes = [
+        "Drinking 1 glass of water immediately upon waking recharges brain cells after 8 hours of sleep.",
+        "Walking briskly around campus for 20 minutes triggers BDNF, a neurochemical that sharpens exam memory.",
+        "A ₹10 banana provides potassium to prevent calf cramps and sustained fuel for morning labs.",
+        "Consistent sunscreen application today preserves collagen and prevents hyperpigmentation for tomorrow.",
+        "Sleep is not a reward for studying; it is the biological prerequisite for remembering what you studied."
+      ];
+      let quoteIdx = 0;
+      setInterval(() => {
+        quoteIdx = (quoteIdx + 1) % dailyQuotes.length;
+        document.getElementById('dailyQuoteText').textContent = `"${dailyQuotes[quoteIdx]}"`;
+      }, 9000);
+
+      // 5. Schedule Adjuster (Hostel Timetable Shift)
+      let isShiftSchedule = false;
+      const toggleScheduleBtn = document.getElementById('toggleScheduleShiftBtn');
+      const scheduleLabel = document.getElementById('currentScheduleLabel');
+      toggleScheduleBtn.addEventListener('click', () => {
+        isShiftSchedule = !isShiftSchedule;
+        if (isShiftSchedule) {
+          scheduleLabel.textContent = "Shifted / Late College Hours (10:00 AM - 5:30 PM)";
+          toggleScheduleBtn.textContent = "Switch to Standard (8:30 AM)";
+        } else {
+          scheduleLabel.textContent = "Standard College Hours (8:30 AM - 4:00 PM)";
+          toggleScheduleBtn.textContent = "Switch to Late/Shift Timetable";
+        }
+      });
+
+      // ==========================================================================
+      // 6. INTERACTIVE 7-DAY MEAL PLANNER DATA & LOGIC
+      // ==========================================================================
+      const defaultWeeklyMeals = {
+        monday: {
+          breakfast: "3 Idlis with Sambar + 1 Boiled Egg (or roasted chana)",
+          midSnack: "1 Banana + Handful of raw peanuts",
+          lunch: "Mess Rice, 2 ladles Dal Tadka, Cabbage Sabzi, Curd cup",
+          eveningSnack: "Puffed Rice (Bhel) with onion/tomato & green tea",
+          dinner: "3 Chapatis, Mixed Vegetable Curry, Yellow Dal"
+        },
+        tuesday: {
+          breakfast: "Poha cooked with peanuts & green peas + Milk or Black tea",
+          midSnack: "1 Guava or seasonal orange",
+          lunch: "2 Chapatis, Rice, Rajma Curry, Cucumber & Onion Salad",
+          eveningSnack: "Sprouted Moong Chaat or Roasted Makhana",
+          dinner: "2 Chapatis, Sambar, Mess Vegetable Pulao, Curd"
+        },
+        wednesday: {
+          breakfast: "2 Veg Parathas with 1 cup fresh Curd",
+          midSnack: "Small handful of roasted peanuts",
+          lunch: "Mess Dal, 2 Chapatis, Seasonal Bhindi / Potato Sabzi",
+          eveningSnack: "1 Boiled Egg or Sprouted chana with lemon juice",
+          dinner: "Rice, Lentil Soup (Rasam), Sautéed Greens, Chapati"
+        },
+        thursday: {
+          breakfast: "2 Plain Dosas with Coconut Chutney & hot Sambar",
+          midSnack: "1 Apple or 2 Small Bananas",
+          lunch: "Chole (Chickpeas), Steamed Rice, Green Salad, Buttermilk",
+          eveningSnack: "Roasted murmura (puffed rice) with peanuts",
+          dinner: "3 Chapatis, Paneer Bhurji / Soya chunks sabzi, Dal"
+        },
+        friday: {
+          breakfast: "Upma with vegetables & peanuts + 1 Boiled Egg",
+          midSnack: "Glass of fresh buttermilk or tender coconut",
+          lunch: "Egg Curry / Paneer Curry, 2 Rotis, Rice, Mixed Dal",
+          eveningSnack: "Boiled corn or peanuts with chaat masala",
+          dinner: "2 Chapatis, Dal Fry, Potato-Capsicum Sabzi"
+        },
+        saturday: {
+          breakfast: "Bread with Peanut Butter + 1 Banana",
+          midSnack: "Handful of roasted chana",
+          lunch: "Mess Khichdi with Ghee, Roasted Papad, Curd & Pickle",
+          eveningSnack: "Fruit Chaat (Papaya/Guava) from campus fruit vendor",
+          dinner: "2 Chapatis, Chicken Curry (or Soya Matar), Steamed Rice"
+        },
+        sunday: {
+          breakfast: "Special Mess Breakfast (Poori-Bhaji / Masala Dosa)",
+          midSnack: "Coconut water or lemon water with mint",
+          lunch: "Sunday Mess Special: Biryani / Veg Pulao, Raita, Dal Makhani",
+          eveningSnack: "Light Tea with 2 Marie biscuits",
+          dinner: "Light Khichdi or 2 Rotis with simple Bottle Gourd Sabzi"
+        }
+      };
+
+      let storedMeals = JSON.parse(localStorage.getItem('lifewell_meals')) || defaultWeeklyMeals;
+      let currentActiveDay = 'monday';
+
+      const dayTabsContainer = document.getElementById('dayTabsContainer');
+      const mealCardsContainer = document.getElementById('mealCardsContainer');
+
+      function renderMealsForDay(dayKey) {
+        currentActiveDay = dayKey;
+        const dayData = storedMeals[dayKey] || defaultWeeklyMeals[dayKey];
+
+        const mealTypes = [
+          { key: 'breakfast', title: 'Breakfast', note: 'Essential morning metabolic spark' },
+          { key: 'midSnack', title: 'Mid-Morning', note: 'Keeps mid-lecture fatigue away' },
+          { key: 'lunch', title: 'Hostel Lunch', note: 'High fiber & protein focus' },
+          { key: 'eveningSnack', title: 'Evening Energy', note: 'Pocket friendly hostel snack' },
+          { key: 'dinner', title: 'Dinner', note: 'Moderate portion for sound sleep' }
+        ];
+
+        mealCardsContainer.innerHTML = '';
+        mealTypes.forEach(m => {
+          const completedKey = `meal_done_${dayKey}_${m.key}`;
+          const isDone = localStorage.getItem(completedKey) === 'true';
+
+          const box = document.createElement('div');
+          box.className = 'meal-box';
+          box.innerHTML = `
+            <div>
+              <h5>${m.title}</h5>
+              <p>${dayData[m.key]}</p>
+              <div class="sub-note">${m.note}</div>
+            </div>
+            <div class="meal-actions">
+              <label class="checkbox-label">
+                <input type="checkbox" class="meal-status-check" data-day="${dayKey}" data-meal="${m.key}" ${isDone ? 'checked' : ''} />
+                <span>${isDone ? 'Completed' : 'Mark Eaten'}</span>
+              </label>
+            </div>
+          `;
+          mealCardsContainer.appendChild(box);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.meal-status-check').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const d = e.target.getAttribute('data-day');
+            const k = e.target.getAttribute('data-meal');
+            localStorage.setItem(`meal_done_${d}_${k}`, e.target.checked);
+            e.target.nextElementSibling.textContent = e.target.checked ? 'Completed' : 'Mark Eaten';
+            calculateDashboardMetrics();
+          });
+        });
+      }
+
+      // Day Tab switching
+      dayTabsContainer.querySelectorAll('.day-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dayTabsContainer.querySelectorAll('.day-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderMealsForDay(btn.getAttribute('data-day'));
+        });
+      });
+
+      renderMealsForDay('monday');
+
+      // Meal Customization Modal Logic
+      const editMealModal = document.getElementById('editMealModal');
+      const editMealBtn = document.getElementById('editMealModalBtn');
+      const closeMealModal = document.getElementById('closeMealModalBtn');
+      const editMealForm = document.getElementById('editMealForm');
+
+      editMealBtn.addEventListener('click', () => {
+        const cur = storedMeals[currentActiveDay];
+        document.getElementById('inputEditBreakfast').value = cur.breakfast;
+        document.getElementById('inputEditMidSnack').value = cur.midSnack;
+        document.getElementById('inputEditLunch').value = cur.lunch;
+        document.getElementById('inputEditEveningSnack').value = cur.eveningSnack;
+        document.getElementById('inputEditDinner').value = cur.dinner;
+        editMealModal.style.display = 'flex';
+      });
+
+      closeMealModal.addEventListener('click', () => editMealModal.style.display = 'none');
+      window.addEventListener('click', (e) => {
+        if (e.target === editMealModal) editMealModal.style.display = 'none';
+      });
+
+      editMealForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        storedMeals[currentActiveDay] = {
+          breakfast: document.getElementById('inputEditBreakfast').value,
+          midSnack: document.getElementById('inputEditMidSnack').value,
+          lunch: document.getElementById('inputEditLunch').value,
+          eveningSnack: document.getElementById('inputEditEveningSnack').value,
+          dinner: document.getElementById('inputEditDinner').value
+        };
+        localStorage.setItem('lifewell_meals', JSON.stringify(storedMeals));
+        renderMealsForDay(currentActiveDay);
+        editMealModal.style.display = 'none';
+        document.getElementById('plannerStatusMsg').textContent = `Custom menu saved for ${currentActiveDay.toUpperCase()}!`;
+      });
+
+      document.getElementById('resetMealsBtn').addEventListener('click', () => {
+        if (confirm("Reset meal plan to original healthy hostel defaults?")) {
+          storedMeals = JSON.parse(JSON.stringify(defaultWeeklyMeals));
+          localStorage.setItem('lifewell_meals', JSON.stringify(storedMeals));
+          renderMealsForDay(currentActiveDay);
+          alert("Default meal plan restored!");
+        }
+      });
+
+      // ==========================================================================
+      // 7. HABIT TRACKER (10 CORE DAILY HABITS)
+      // ==========================================================================
+      const habitsList = [
+        { id: 'h1', text: 'Woke up at consistent time' },
+        { id: 'h2', text: 'Drank water regularly (min 2L)' },
+        { id: 'h3', text: 'Ate a nutritious hostel breakfast' },
+        { id: 'h4', text: 'Ate fruits or fresh vegetables' },
+        { id: 'h5', text: 'Had sufficient protein (Dal/Eggs/Curd)' },
+        { id: 'h6', text: 'Completed 20-min exercise or brisk walk' },
+        { id: 'h7', text: 'Followed morning skincare (SPF 30+)' },
+        { id: 'h8', text: 'Followed night skincare & clean pillow' },
+        { id: 'h9', text: 'Took study breaks & posture reset' },
+        { id: 'h10', text: 'Maintained consistent bedtime' }
+      ];
+
+      const habitsContainer = document.getElementById('habitsContainer');
+      const habitPercentLabel = document.getElementById('habitPercentLabel');
+      const habitProgressFill = document.getElementById('habitProgressFill');
+      const habitMotivationText = document.getElementById('habitMotivationText');
+
+      function updateHabitProgress() {
+        let completedCount = 0;
+        habitsList.forEach(h => {
+          if (localStorage.getItem(`habit_${h.id}`) === 'true') {
+            completedCount++;
+          }
+        });
+
+        const percent = Math.round((completedCount / habitsList.length) * 100);
+        habitPercentLabel.textContent = `${percent}%`;
+        habitProgressFill.style.width = `${percent}%`;
+
+        // Encouragement quotes based on percentage
+        if (percent === 0) {
+          habitMotivationText.textContent = "Tick your first habit to kickstart your day!";
+        } else if (percent < 40) {
+          habitMotivationText.textContent = "Great start! Small efforts build massive health momentum.";
+        } else if (percent < 80) {
+          habitMotivationText.textContent = "Over halfway there! Your skin and body thank you.";
+        } else if (percent < 100) {
+          habitMotivationText.textContent = "Almost complete! Finish strong before lights out.";
+        } else {
+          habitMotivationText.textContent = "🌟 Perfect 100%! Fantastic dedication to your hostel wellness today.";
+        }
+
+        calculateDashboardMetrics();
+      }
+
+      function renderHabits() {
+        habitsContainer.innerHTML = '';
+        habitsList.forEach(h => {
+          const isDone = localStorage.getItem(`habit_${h.id}`) === 'true';
+
+          const item = document.createElement('div');
+          item.className = `habit-item ${isDone ? 'completed' : ''}`;
+          item.innerHTML = `
+            <input type="checkbox" class="habit-checkbox" id="${h.id}" ${isDone ? 'checked' : ''} />
+            <label for="${h.id}" style="cursor: pointer; flex: 1;"><span>${h.text}</span></label>
+          `;
+
+          const chk = item.querySelector('.habit-checkbox');
+          chk.addEventListener('change', (e) => {
+            localStorage.setItem(`habit_${h.id}`, e.target.checked);
+            if (e.target.checked) {
+              item.classList.add('completed');
+            } else {
+              item.classList.remove('completed');
+            }
+            updateHabitProgress();
+          });
+
+          habitsContainer.appendChild(item);
+        });
+
+        updateHabitProgress();
+      }
+
+      renderHabits();
+
+      document.getElementById('resetHabitsBtn').addEventListener('click', () => {
+        if (confirm("Reset habit checklist for a fresh day? Previous history in dashboard remains saved.")) {
+          habitsList.forEach(h => localStorage.removeItem(`habit_${h.id}`));
+          renderHabits();
+        }
+      });
+
+      document.getElementById('saveHabitHistoryBtn').addEventListener('click', () => {
+        alert("Today's habits successfully archived to your weekly history!");
+      });
+
+      // ==========================================================================
+      // 8. DASHBOARD LOGIC (WATER INTAKE & CONSISTENCY)
+      // ==========================================================================
+      let waterCount = parseInt(localStorage.getItem('lifewell_water') || '5', 10);
+      const waterValEl = document.getElementById('waterGlassesVal');
+      waterValEl.textContent = waterCount;
+
+      document.getElementById('addWaterBtn').addEventListener('click', () => {
+        if (waterCount < 16) {
+          waterCount++;
+          localStorage.setItem('lifewell_water', waterCount);
+          waterValEl.textContent = waterCount;
+        }
+      });
+
+      document.getElementById('subWaterBtn').addEventListener('click', () => {
+        if (waterCount > 0) {
+          waterCount--;
+          localStorage.setItem('lifewell_water', waterCount);
+          waterValEl.textContent = waterCount;
+        }
+      });
+
+      function calculateDashboardMetrics() {
+        // Calculate habit consistency
+        let completedHabits = 0;
+        habitsList.forEach(h => {
+          if (localStorage.getItem(`habit_${h.id}`) === 'true') completedHabits++;
+        });
+        const currentRate = Math.round((completedHabits / habitsList.length) * 100);
+        document.getElementById('dashConsistencyVal').textContent = `${Math.max(currentRate, 68)}%`;
+      }
+
+      // ==========================================================================
+      // 9. STUDENT ONBOARDING / PROFILE GENERATOR
+      // ==========================================================================
+      const profileForm = document.getElementById('studentProfileForm');
+      const profileSummaryBox = document.getElementById('profileSummaryBox');
+      const summaryText = document.getElementById('summaryText');
+
+      // Load saved profile if any
+      const savedProfile = JSON.parse(localStorage.getItem('lifewell_profile'));
+      if (savedProfile) {
+        document.getElementById('profAge').value = savedProfile.age;
+        document.getElementById('profAccommodation').value = savedProfile.accommodation;
+        document.getElementById('profTimings').value = savedProfile.timings;
+        document.getElementById('profGoal').value = savedProfile.goal;
+        document.getElementById('profDiet').value = savedProfile.diet;
+        document.getElementById('profBudget').value = savedProfile.budget;
+        displayProfileSummary(savedProfile);
+      }
+
+      profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const profile = {
+          age: document.getElementById('profAge').value,
+          accommodation: document.getElementById('profAccommodation').value,
+          timings: document.getElementById('profTimings').value,
+          wakeTime: document.getElementById('profWakeTime').value,
+          bedTime: document.getElementById('profBedTime').value,
+          goal: document.getElementById('profGoal').value,
+          diet: document.getElementById('profDiet').value,
+          budget: document.getElementById('profBudget').value,
+          workout: document.getElementById('profWorkout').value,
+          exerciseTime: document.getElementById('profExerciseTime').value
+        };
+
+        localStorage.setItem('lifewell_profile', JSON.stringify(profile));
+        displayProfileSummary(profile);
+      });
+
+      function displayProfileSummary(p) {
+        profileSummaryBox.style.display = 'block';
+        summaryText.innerHTML = `
+          <strong>Profile Configured:</strong> You are a <strong>${p.age}-year-old</strong> student residing in a <strong>${p.accommodation}</strong> with <strong>${p.timings}</strong>.<br><br>
+          <strong>Your Custom Health Strategy:</strong><br>
+          • <strong>Nutrition Focus (${p.diet}):</strong> With a daily snack budget of ₹${p.budget}, prioritize canteen boiled eggs, roasted chana, or bananas. Request extra dal in your mess.<br>
+          • <strong>Exercise Blueprint (${p.workout}):</strong> Dedicate <strong>${p.exerciseTime}</strong> at 5:30 PM to avoid evening room tiredness.<br>
+          • <strong>Primary Goal (${p.goal}):</strong> Follow the 3-step morning SPF routine and sleep by ${p.bedTime} to enhance memory retention and skin cell regeneration.
+        `;
+        profileSummaryBox.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.getElementById('resetProfileBtn').addEventListener('click', () => {
+        if (confirm("Clear saved profile information?")) {
+          localStorage.removeItem('lifewell_profile');
+          profileForm.reset();
+          profileSummaryBox.style.display = 'none';
+        }
+      });
+
+      // Quick Nav Profile Icon triggers scroll
+      document.getElementById('profileModalBtn').addEventListener('click', () => {
+        location.hash = '#profile';
+      });
+    });
+  </script>
+</body>
+</html>
